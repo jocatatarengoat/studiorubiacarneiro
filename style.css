@@ -48,8 +48,11 @@
   --ouro-gradiente: linear-gradient(135deg, #f3e6bf 0%, #ddc58a 48%, #c6a660 100%);
 
   /* Tipografia */
-  --fonte-titulo: "Playfair Display", Georgia, "Times New Roman", serif;
-  --fonte-texto: "Raleway", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fonte-titulo: "EB Garamond", Garamond, "Times New Roman", Georgia, serif;
+  --fonte-texto: "Jost", "Segoe UI", system-ui, -apple-system, sans-serif;
+  /* só no topo (landing) */
+  --fonte-hero-titulo: "Playfair Display", Georgia, "Times New Roman", serif;
+  --fonte-hero-texto: "Raleway", "Segoe UI", system-ui, -apple-system, sans-serif;
   --t-xs: .875rem;
   --t-sm: 1rem;
   --t-md: 1.125rem;
@@ -122,8 +125,8 @@ abbr[title] { text-decoration: none; }
 
 h1, h2, h3 {
   font-family: var(--fonte-titulo);
-  font-weight: 600;
-  line-height: 1.1;
+  font-weight: 500;
+  line-height: 1.08;
   letter-spacing: -.01em;
   text-wrap: balance;
 }
@@ -407,6 +410,7 @@ p { text-wrap: pretty; }
 @keyframes flutuar { 50% { transform: translateY(-12px) rotate(-1.5deg); } }
 
 .hero-texto { justify-self: start; max-width: 38rem; }
+.hero-nome, .hero .botao { font-family: var(--fonte-hero-texto); }
 .hero-nome {
   font-size: var(--t-sm);
   font-weight: 600;
@@ -415,6 +419,8 @@ p { text-wrap: pretty; }
   color: var(--ouro-200);
 }
 .hero h1 {
+  font-family: var(--fonte-hero-titulo);
+  font-weight: 600;
   margin-top: var(--e-4);
   font-size: clamp(2.6rem, 1.6rem + 3.6vw, 4.6rem);
   line-height: 1.08;
