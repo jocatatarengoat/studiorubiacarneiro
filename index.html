@@ -118,16 +118,16 @@
   <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
 
   <div class="splash" id="splash" aria-hidden="true">
-    <!-- fio dourado que se desenha em volta da logo -->
-    <svg class="splash-aro" viewBox="0 0 200 200" focusable="false">
+    <!-- fio dourado: vem da esquerda, dá a volta na logo e sai pela direita (0,0 = centro da logo) -->
+    <svg class="splash-aro" viewBox="-1500 -300 3000 600" focusable="false">
       <defs>
-        <linearGradient id="fio-ouro" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#e2cf98"/>
-          <stop offset=".5" stop-color="#a4986e"/>
-          <stop offset="1" stop-color="#cfb371"/>
+        <linearGradient id="fio-ouro" gradientUnits="userSpaceOnUse" x1="-1500" y1="0" x2="1500" y2="0">
+          <stop offset="0" stop-color="#a4986e"/>
+          <stop offset=".5" stop-color="#cfb371"/>
+          <stop offset="1" stop-color="#e2cf98"/>
         </linearGradient>
       </defs>
-      <circle cx="100" cy="100" r="96" pathLength="100"></circle>
+      <path pathLength="100" d="M-1500 70 C -1300 40, -1220 30, -1120 55 S -820 85, -560 85 C -420 85, -219 -99, -159 -159 A 225 225 0 1 1 159 159 A 225 225 0 1 1 -159 -159 C -110 -190, -60 -205, 0 -205 L 1500 -205"></path>
     </svg>
     <div class="splash-anel">
       <img src="img/logo-rubia-carneiro-640.jpg" width="640" height="640" alt="">
