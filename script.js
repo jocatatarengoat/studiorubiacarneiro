@@ -142,7 +142,7 @@ const servicos = new Map();         // id -> { id, nome, categoria, botao, check
 
 $$('.servico[data-servico]').forEach((li) => {
   const id = li.dataset.servico;
-  const nome = $('h4, h5', li).textContent.trim();
+  const nome = $('.servico-nome', li).textContent.trim();
   const categoria = li.closest('[data-categoria]').dataset.categoria;
   const avaliacao = li.hasAttribute('data-avaliacao');
 
