@@ -23,7 +23,8 @@ const lenis = (!menosMovimento && window.Lenis) ? new Lenis({ autoRaf: true, ler
 
 function rolarAte(el, centro = false) {
   const offset = centro ? -(innerHeight - el.offsetHeight) / 2 : -($('#topo').offsetHeight + 12);
-  if (lenis) lenis.scrollTo(el, { offset });
+  // resize(): abrir um dropdown muda a altura da página e o Lenis pode estar com o limite antigo
+  if (lenis) { lenis.resize(); lenis.scrollTo(el, { offset }); }
   else el.scrollIntoView({ behavior: menosMovimento ? 'auto' : 'smooth', block: centro ? 'center' : 'start' });
 }
 

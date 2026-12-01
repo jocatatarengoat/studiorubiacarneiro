@@ -410,21 +410,20 @@ p { text-wrap: pretty; }
 @keyframes flutuar { 50% { transform: translateY(-12px) rotate(-1.5deg); } }
 
 .hero-texto { justify-self: start; max-width: 38rem; }
-.hero-nome, .hero .botao { font-family: var(--fonte-hero-texto); }
+.hero-slogan, .hero .botao { font-family: var(--fonte-hero-texto); }
 .hero-nome {
-  font-size: var(--t-sm);
-  font-weight: 600;
-  letter-spacing: .42em;
-  text-transform: uppercase;
-  color: var(--ouro-200);
-}
-.hero h1 {
   font-family: var(--fonte-hero-titulo);
   font-weight: 600;
-  margin-top: var(--e-4);
-  font-size: clamp(2.6rem, 1.6rem + 3.6vw, 4.6rem);
-  line-height: 1.08;
+  font-size: clamp(2.8rem, 1.6rem + 4vw, 5rem);
+  line-height: 1.04;
   color: var(--ouro-100);
+}
+.hero-slogan {
+  margin-top: var(--e-4);
+  font-size: var(--t-lg);
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--ouro-200);
 }
 .hero h1 em { color: var(--ouro-300); }
 .hero-sub {
@@ -1106,7 +1105,7 @@ fieldset.campo > legend + * { margin-top: var(--e-2); }
 @media (max-width: 560px) {
   .hero { padding-top: var(--e-6); }
   .hero-sub { font-size: var(--t-md); }
-  .hero-nome { letter-spacing: .24em; font-size: var(--t-xs); }
+  .hero-slogan { font-size: var(--t-md); }
   .acoes .botao { width: 100%; }
   .fita { height: 18%; bottom: 1%; }
   .hero { padding-bottom: 6.5rem; }
