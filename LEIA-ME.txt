@@ -1,0 +1,17 @@
+STUDIO RUBIA CARNEIRO: site (HTML + CSS + JavaScript, com Lenis para rolagem suave)
+
+Abrir: dê dois cliques em index.html (ou publique a pasta inteira na Vercel).
+
+Trocar o número do WhatsApp: script.js, linha "whatsapp: '5541988129097'".
+Todos os botões de WhatsApp do site são gerados a partir dessa constante.
+
+Endereço do site: está como https://studiorubiacarneiro.vercel.app/ no index.html
+(canonical, og:url, og:image, JSON-LD), robots.txt e sitemap.xml. Se o domínio mudar, troque nesses lugares.
+
+Arquivos:
+  index.html    estrutura, textos e SEO
+  style.css     visual (cores e medidas ficam no :root, no topo do arquivo)
+  script.js     splash, rolagem, menu, seletor de serviços, envio para o WhatsApp, galeria
+  lenis.min.js  biblioteca de rolagem suave (local, funciona sem internet)
+  robots.txt, sitemap.xml   para o Google
+  img/          logo, ícones e galeria

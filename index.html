@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Rubia Carneiro | Salão de beleza em São José dos Pinhais</title>
+  <meta name="description" content="Cabelo, maquiagem, sobrancelhas e unhas no Centro de São José dos Pinhais - PR. Terça a sábado, das 9h às 19h. Agende pelo WhatsApp (41) 98812-9097.">
+  <link rel="canonical" href="https://studiorubiacarneiro.vercel.app/">
+  <meta name="theme-color" content="#4f4b41">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://studiorubiacarneiro.vercel.app/">
+  <meta property="og:site_name" content="Studio Rubia Carneiro">
+  <meta property="og:title" content="Studio Rubia Carneiro | São José dos Pinhais">
+  <meta property="og:description" content="Cabelo, maquiagem, sobrancelhas e unhas no Centro de São José dos Pinhais. Agende pelo WhatsApp.">
+  <meta property="og:image" content="https://studiorubiacarneiro.vercel.app/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo do Studio Rubia Carneiro">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="img/favicon-512.png">
+  <link rel="apple-touch-icon" href="img/favicon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="img/logo-circulo.webp" type="image/webp" fetchpriority="high">
+
+  <!-- Pula a splash se ela já foi vista nesta visita (roda antes de pintar a tela) -->
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (sessionStorage.getItem('rc-splash-vista')) document.documentElement.classList.add('sem-splash'); } catch (e) {}
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "@id": "https://studiorubiacarneiro.vercel.app/#studio",
+    "name": "Studio Rubia Carneiro",
+    "url": "https://studiorubiacarneiro.vercel.app/",
+    "logo": "https://studiorubiacarneiro.vercel.app/img/logo-rubia-carneiro.jpg",
+    "image": "https://studiorubiacarneiro.vercel.app/img/og-image.jpg",
+    "description": "Cabelo, maquiagem, sobrancelhas e unhas no Centro de São José dos Pinhais - PR.",
+    "telephone": "+55-41-98812-9097",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "R. Veríssimo Marques, 1353",
+      "addressLocality": "São José dos Pinhais",
+      "addressRegion": "PR",
+      "postalCode": "83005-410",
+      "addressCountry": "BR"
+    },
+    "hasMap": "https://www.google.com/maps?q=R.+Ver%C3%ADssimo+Marques,+1353,+Centro,+S%C3%A3o+Jos%C3%A9+dos+Pinhais+-+PR",
+    "areaServed": { "@type": "City", "name": "São José dos Pinhais" },
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "09:00",
+      "closes": "19:00"
+    }],
+    "sameAs": ["https://www.instagram.com/studio_rubia_carneiro/"],
+    "contactPoint": [{
+      "@type": "ContactPoint",
+      "contactType": "reservations",
+      "telephone": "+55-41-98812-9097",
+      "url": "https://wa.me/5541988129097",
+      "availableLanguage": "Portuguese"
+    }, {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "telephone": "+55-41-3619-6967",
+      "availableLanguage": "Portuguese"
+    }],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Serviços",
+      "itemListElement": [
+        { "@type": "OfferCatalog", "name": "Cabelos e penteados", "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Terapia capilar" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cronograma capilar" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Penteados" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cortes" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Coloração" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mechas e morena iluminada" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Progressiva, selagem e botox" } }
+        ]},
+        { "@type": "OfferCatalog", "name": "Maquiagem e noivas", "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pacotes para noiva" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Maquiagem social" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Maquiagem infantil" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Maquiagem artística" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aulas de automaquiagem" } }
+        ]},
+        { "@type": "OfferCatalog", "name": "Sobrancelhas", "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Design de sobrancelhas" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Henna e coloração de sobrancelhas" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Brow lamination" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Micropigmentação" } }
+        ]},
+        { "@type": "OfferCatalog", "name": "Unhas", "itemListElement": [
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Manicure e pedicure" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Alongamento de unhas" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Esmaltação em gel" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Nail art" } }
+        ]}
+      ]
+    }
+  }
+  </script>
+</head>
+
+<body>
+  <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="splash" id="splash" aria-hidden="true">
+    <svg class="splash-fio" viewBox="0 0 1200 200" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id="fio-ouro" x1="0" x2="1">
+          <stop offset="0" stop-color="#8c8466"/>
+          <stop offset=".5" stop-color="#5f5b4f"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 120 C 200 60, 350 170, 600 100 S 1000 40, 1200 110"></path>
+    </svg>
+    <div class="splash-anel">
+      <img src="img/logo-rubia-carneiro-640.jpg" width="640" height="640" alt="">
+    </div>
+    <p class="splash-pular">toque para entrar</p>
+  </div>
+
+  <header class="topo" id="topo">
+    <div class="container topo-barra">
+      <a href="#inicio" class="topo-marca">
+        <img src="img/logo-ouro-sm.png" width="368" height="207" alt="Studio Rubia Carneiro, página inicial">
+      </a>
+
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-icone" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="menu-rotulo">Menu</span>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Navegação principal">
+        <ul>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <canvas class="brilhos" aria-hidden="true"></canvas>
+      <svg class="fita fita-1" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 200 C 240 120, 480 280, 720 200 C 960 120, 1200 280, 1440 200"></path>
+      </svg>
+      <svg class="fita fita-2" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 230 C 260 300, 460 160, 720 230 C 980 300, 1180 160, 1440 230"></path>
+      </svg>
+
+      <div class="container hero-grade">
+        <div class="hero-marca">
+          <picture>
+            <source srcset="img/logo-circulo.webp" type="image/webp">
+            <img class="hero-logo" src="img/logo-circulo.png" width="640" height="640" alt="Logo Studio Rubia Carneiro" fetchpriority="high">
+          </picture>
+        </div>
+
+        <div class="hero-texto">
+          <h1 id="hero-titulo">Cabelo, maquiagem, sobrancelhas e unhas</h1>
+          <p class="hero-sub">No Centro de São José dos Pinhais, de terça a sábado, das 9h às 19h.</p>
+          <div class="acoes">
+            <a class="botao botao--primario" data-wa="geral" target="_blank" rel="noopener noreferrer"
+               href="https://wa.me/5541988129097?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio.">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-whats"></use></svg>
+              Agendar pelo WhatsApp<span class="sr-only"> (abre em nova aba)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao secao--clara" id="servicos" aria-labelledby="servicos-titulo">
+      <div class="container">
+        <div class="secao-cabeca">
+          <h2 id="servicos-titulo">Serviços</h2>
+          <p class="secao-intro">Toque em <span class="pista-mais" aria-hidden="true">+</span> para montar o seu pedido de horário. Terapia capilar, cronograma e pacotes para noiva começam com uma avaliação.</p>
+        </div>
+
+        <div class="catalogo">
+        <!-- Cabelos & Penteados -->
+        <article class="categoria categoria--1" aria-labelledby="cat-cabelo">
+          <header class="categoria-topo">
+            <h3 id="cat-cabelo">Cabelos &amp; Penteados</h3>
+          </header>
+          <ul class="servicos" data-categoria="Cabelos &amp; Penteados">
+            <li class="servico servico--destaque" data-servico="Terapia Capilar" data-avaliacao>
+              <div class="servico-info">
+                <h4>Terapia Capilar</h4>
+                <p>Análise do couro cabeludo e dos fios para indicar o tratamento certo.</p>
+              </div>
+            </li>
+            <li class="servico servico--destaque" data-servico="Cronograma Capilar" data-avaliacao>
+              <div class="servico-info">
+                <h4>Cronograma Capilar</h4>
+                <p>Plano de hidratação, nutrição e reconstrução feito para o seu cabelo.</p>
+              </div>
+            </li>
+            <li class="servico" data-servico="Penteados">
+              <div class="servico-info"><h4>Penteados</h4><p>Para festas, formaturas e eventos.</p></div>
+            </li>
+            <li class="servico" data-servico="Cortes">
+              <div class="servico-info"><h4>Cortes</h4><p>Corte e finalização.</p></div>
+            </li>
+            <li class="servico" data-servico="Coloração">
+              <div class="servico-info"><h4>Coloração</h4><p>Cobertura de brancos ou mudança de cor.</p></div>
+            </li>
+            <li class="servico" data-servico="Mechas e morena iluminada">
+              <div class="servico-info"><h4>Mechas e morena iluminada</h4><p>Clareamento com acabamento natural.</p></div>
+            </li>
+            <li class="servico" data-servico="Progressiva, selagem e botox">
+              <div class="servico-info"><h4>Progressiva, selagem e botox</h4><p>Alinhamento e redução de volume.</p></div>
+            </li>
+          </ul>
+          <footer class="categoria-rodape">
+            <a class="link-acao" data-wa="categoria" data-categoria-nome="Cabelos &amp; Penteados" target="_blank" rel="noopener noreferrer"
+               href="https://wa.me/5541988129097?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20servi%C3%A7o%20de%20Cabelos%20%26%20Penteados.">
+              Agendar pelo WhatsApp<span class="sr-only"> (cabelo, abre em nova aba)</span>
+            </a>
+          </footer>
+        </article>
+        <!-- Maquiagem & Noivas -->
+        <article class="categoria categoria--2" aria-labelledby="cat-make">
+          <header class="categoria-topo">
+            <h3 id="cat-make">Maquiagem &amp; Noivas</h3>
+          </header>
+          <ul class="servicos" data-categoria="Maquiagem &amp; Noivas">
+            <li class="servico servico--destaque servico--noiva" data-servico="Pacote para Noiva" data-avaliacao>
+              <div class="servico-info">
+                <h4>Pacotes para Noiva</h4>
+                <p>Maquiagem e penteado para o casamento, combinados com você antes do dia.</p>
+              </div>
+            </li>
+            <li class="servico" data-servico="Make Social">
+              <div class="servico-info"><h4>Make Social</h4><p>Para festas, eventos e ocasiões especiais.</p></div>
+            </li>
+            <li class="servico" data-servico="Make Express">
+              <div class="servico-info"><h4>Make Express</h4><p>Produção leve e rápida.</p></div>
+            </li>
+            <li class="servico" data-servico="Make Infantil">
+              <div class="servico-info"><h4>Make Infantil</h4><p>Maquiagem leve para crianças.</p></div>
+            </li>
+            <li class="servico" data-servico="Make Artística">
+              <div class="servico-info"><h4>Make Artística</h4><p>Criações para ensaios, fantasias e apresentações.</p></div>
+            </li>
+            <li class="servico" data-servico="Aula de automaquiagem">
+              <div class="servico-info"><h4>Aulas de automaquiagem</h4><p>Técnicas para você se maquiar no dia a dia.</p></div>
+            </li>
+          </ul>
+          <footer class="categoria-rodape">
+            <a class="link-acao" data-wa="categoria" data-categoria-nome="Maquiagem &amp; Noivas" target="_blank" rel="noopener noreferrer"
+               href="https://wa.me/5541988129097?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20servi%C3%A7o%20de%20Maquiagem%20%26%20Noivas.">
+              Agendar pelo WhatsApp<span class="sr-only"> (maquiagem, abre em nova aba)</span>
+            </a>
+          </footer>
+        </article>
+        <!-- Sobrancelhas -->
+        <article class="categoria categoria--3" aria-labelledby="cat-sobrancelhas">
+          <header class="categoria-topo">
+            <h3 id="cat-sobrancelhas">Sobrancelhas</h3>
+          </header>
+          <ul class="servicos" data-categoria="Sobrancelhas">
+            <li class="servico" data-servico="Design de sobrancelhas">
+              <div class="servico-info"><h4>Design de sobrancelhas</h4><p>Desenho de acordo com o formato do rosto.</p></div>
+            </li>
+            <li class="servico" data-servico="Coloração e Henna">
+              <div class="servico-info"><h4>Coloração e Henna</h4><p>Realça o desenho e disfarça falhas.</p></div>
+            </li>
+            <li class="servico" data-servico="Brow lamination">
+              <div class="servico-info"><h4>Brow lamination</h4><p>Fios alinhados, com efeito mais cheio.</p></div>
+            </li>
+            <li class="servico" data-servico="Micropigmentação">
+              <div class="servico-info"><h4>Micropigmentação</h4><p>Preenchimento de longa duração.</p></div>
+            </li>
+            <li class="servico" data-servico="Spa para Crescimento">
+              <div class="servico-info"><h4>Spa para Crescimento</h4><p>Tratamento para fortalecer os fios.</p></div>
+            </li>
+          </ul>
+          <footer class="categoria-rodape">
+            <a class="link-acao" data-wa="categoria" data-categoria-nome="Sobrancelhas" target="_blank" rel="noopener noreferrer"
+               href="https://wa.me/5541988129097?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20servi%C3%A7o%20de%20Sobrancelhas.">
+              Agendar pelo WhatsApp<span class="sr-only"> (sobrancelhas, abre em nova aba)</span>
+            </a>
+          </footer>
+        </article>
+        <!-- Unhas -->
+        <article class="categoria categoria--4" aria-labelledby="cat-unhas">
+          <header class="categoria-topo">
+            <h3 id="cat-unhas">Unhas</h3>
+          </header>
+          <div class="subgrupos">
+            <section class="subgrupo" aria-labelledby="sub-basicos">
+              <h4 class="subgrupo-titulo" id="sub-basicos">Básicos</h4>
+              <ul class="servicos servicos--compacto" data-categoria="Unhas">
+                <li class="servico" data-servico="Manicure"><div class="servico-info"><h5>Manicure</h5></div></li>
+                <li class="servico" data-servico="Pedicure"><div class="servico-info"><h5>Pedicure</h5></div></li>
+                <li class="servico" data-servico="Esmaltação"><div class="servico-info"><h5>Esmaltação</h5></div></li>
+              </ul>
+            </section>
+            <section class="subgrupo" aria-labelledby="sub-gel">
+              <h4 class="subgrupo-titulo" id="sub-gel">Alongamento &amp; gel</h4>
+              <ul class="servicos servicos--compacto" data-categoria="Unhas">
+                <li class="servico" data-servico="Alongamento de unhas"><div class="servico-info"><h5>Alongamento</h5></div></li>
+                <li class="servico" data-servico="Manutenção do alongamento"><div class="servico-info"><h5>Manutenção do alongamento</h5></div></li>
+                <li class="servico" data-servico="Esmaltação em gel"><div class="servico-info"><h5>Esmaltação em gel</h5></div></li>
+              </ul>
+            </section>
+            <section class="subgrupo" aria-labelledby="sub-adicionais">
+              <h4 class="subgrupo-titulo" id="sub-adicionais">Adicionais</h4>
+              <ul class="servicos servicos--compacto" data-categoria="Unhas">
+                <li class="servico" data-servico="Nail art"><div class="servico-info"><h5>Nail art</h5></div></li>
+                <li class="servico" data-servico="Remoção de gel ou alongamento"><div class="servico-info"><h5>Remoção de gel ou alongamento</h5></div></li>
+              </ul>
+            </section>
+          </div>
+          <footer class="categoria-rodape">
+            <a class="link-acao" data-wa="categoria" data-categoria-nome="Unhas" target="_blank" rel="noopener noreferrer"
+               href="https://wa.me/5541988129097?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20servi%C3%A7o%20de%20Unhas.">
+              Agendar pelo WhatsApp<span class="sr-only"> (unhas, abre em nova aba)</span>
+            </a>
+          </footer>
+        </article>
+        </div>
+
+        <p class="convenio">
+          <strong>Convênio SIEMACO:</strong> associados têm 10% de desconto em todos os serviços.
+          <small>Não cumulativo com outras promoções. É preciso apresentar comprovante.</small>
+        </p>
+      </div>
+    </section>
+
+    <section class="secao secao--galeria" id="galeria" aria-labelledby="galeria-titulo">
+      <div class="container">
+        <div class="secao-cabeca secao-cabeca--centro">
+          <h2 id="galeria-titulo">Galeria</h2>
+        </div>
+      </div>
+
+      <div class="reel" role="region" aria-roledescription="carrossel" aria-label="Fotos de trabalhos do studio">
+        <div class="reel-trilho">
+          <button type="button" class="reel-card"><img src="img/galeria/unhas-01.jpg" alt="Unhas nude com nail art branca e glitter" loading="lazy" draggable="false"></button>
+          <button type="button" class="reel-card"><img src="img/galeria/noiva-01.jpg" alt="Noiva com maquiagem e penteado semipreso com ondas" loading="lazy" draggable="false"></button>
+          <button type="button" class="reel-card"><img src="img/galeria/cabelo-02.jpg" alt="Cabelo curto com coloração vermelho marsala" loading="lazy" draggable="false"></button>
+          <button type="button" class="reel-card"><img src="img/galeria/maquiagem-02.jpg" alt="Maquiagem com sombra rosada e delineado" loading="lazy" draggable="false"></button>
+          <button type="button" class="reel-card"><img src="img/galeria/unhas-02.jpg" alt="Unhas prateadas com estrelas pretas" loading="lazy" draggable="false"></button>
+          <button type="button" class="reel-card"><img src="img/galeria/sobrancelha-01.jpg" alt="Sobrancelha após brow lamination" loading="lazy" draggable="false"></button>
+          <button type="button" class="reel-card"><img src="img/galeria/cabelo-01.jpg" alt="Cabelo longo castanho liso com mechas violeta" loading="lazy" draggable="false"></button>
+          <button type="button" class="reel-card"><img src="img/galeria/unhas-03.jpg" alt="Unhas marsala com folhas desenhadas" loading="lazy" draggable="false"></button>
+          <button type="button" class="reel-card"><img src="img/galeria/maquiagem-01.jpg" alt="Maquiagem com batom vermelho e coque" loading="lazy" draggable="false"></button>
+          <button type="button" class="reel-card"><img src="img/galeria/unhas-04.jpg" alt="Unhas em efeito gel verde e lilás" loading="lazy" draggable="false"></button>
+          <button type="button" class="reel-card"><img src="img/galeria/unhas-05.jpg" alt="Unhas em tons de marrom com estampa de tigre" loading="lazy" draggable="false"></button>
+        </div>
+      </div>
+
+      <div class="container reel-rodape">
+        <a class="botao contorno" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/studio_rubia_carneiro/">Ver mais no Instagram<span class="sr-only"> (abre em nova aba)</span></a>
+      </div>
+    </section>
+
+    <section class="secao secao--escura" id="agendar" aria-labelledby="agendar-titulo">
+      <svg class="ondas ondas--agendar" viewBox="0 -30 1440 260" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M-20 90 C 300 10, 520 170, 860 80 S 1280 -20, 1460 40"></path>
+        <path d="M-20 140 C 320 70, 540 210, 880 130 S 1300 30, 1460 90"></path>
+      </svg>
+      <div class="container agendar-grade">
+        <div class="agendar-texto">
+          <h2 id="agendar-titulo">Pedir horário</h2>
+          <p>Escolha os serviços, o dia e o turno. A mensagem abre pronta no WhatsApp e o horário é confirmado por lá.</p>
+          <p class="agendar-alt">Prefere conversar direto?
+            <a class="link-acao link-acao--claro" data-wa="duvida" target="_blank" rel="noopener noreferrer"
+               href="https://wa.me/5541988129097?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20tenho%20uma%20d%C3%BAvida.">
+              Tirar uma dúvida pelo WhatsApp<span class="sr-only"> (abre em nova aba)</span>
+            </a>
+          </p>
+        </div>
+
+        <form class="formulario" id="form-agendamento" novalidate>
+          <div class="form-erros" id="form-erros" tabindex="-1" hidden>
+            <p class="form-erros-titulo">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-alerta"></use></svg>
+              Confira os campos abaixo:
+            </p>
+            <ul></ul>
+          </div>
+
+          <!-- Nome -->
+          <div class="campo" id="campo-nome">
+            <label for="nome">Seu nome<abbr class="obrigatorio" title="obrigatório">*</abbr></label>
+            <input type="text" id="nome" name="nome" autocomplete="name" maxlength="60" required aria-describedby="nome-erro">
+            <p class="campo-erro" id="nome-erro" hidden></p>
+          </div>
+
+          <!-- Serviços -->
+          <fieldset class="campo" id="campo-servicos" aria-describedby="servicos-ajuda servicos-erro">
+            <legend>Serviços<abbr class="obrigatorio" title="obrigatório">*</abbr></legend>
+            <p class="campo-ajuda" id="servicos-ajuda">Escolha uma categoria e marque quantos serviços quiser.</p>
+
+            <div class="selecionados" id="selecionados">
+              <p class="selecionados-titulo" id="selecionados-titulo">Selecionados <span class="contador" id="contador">0</span></p>
+              <p class="selecionados-vazio" id="selecionados-vazio">Nenhum serviço escolhido ainda.</p>
+              <ul class="selecionados-lista" id="selecionados-lista" aria-labelledby="selecionados-titulo"></ul>
+            </div>
+
+            <div class="seletor">
+              <div class="abas" role="tablist" aria-label="Categorias de serviço" id="abas"></div>
+              <div id="paineis"></div>
+            </div>
+            <p class="sr-only" id="anuncio" aria-live="polite"></p>
+            <p class="campo-erro" id="servicos-erro" hidden></p>
+          </fieldset>
+
+          <!-- Dia -->
+          <fieldset class="campo" id="campo-dia" aria-describedby="dia-erro">
+            <legend>Dia de preferência<abbr class="obrigatorio" title="obrigatório">*</abbr></legend>
+            <div class="opcoes">
+              <label class="opcao"><input type="radio" name="dia" value="Terça-feira"><span>Terça</span></label>
+              <label class="opcao"><input type="radio" name="dia" value="Quarta-feira"><span>Quarta</span></label>
+              <label class="opcao"><input type="radio" name="dia" value="Quinta-feira"><span>Quinta</span></label>
+              <label class="opcao"><input type="radio" name="dia" value="Sexta-feira"><span>Sexta</span></label>
+              <label class="opcao"><input type="radio" name="dia" value="Sábado"><span>Sábado</span></label>
+              <label class="opcao"><input type="radio" name="dia" value="Qualquer dia"><span>Qualquer dia</span></label>
+            </div>
+            <p class="campo-erro" id="dia-erro" hidden></p>
+          </fieldset>
+
+          <!-- Turno -->
+          <fieldset class="campo" id="campo-turno" aria-describedby="turno-erro">
+            <legend>Turno de preferência<abbr class="obrigatorio" title="obrigatório">*</abbr></legend>
+            <div class="opcoes">
+              <label class="opcao"><input type="radio" name="turno" value="Manhã"><span>Manhã</span></label>
+              <label class="opcao"><input type="radio" name="turno" value="Tarde"><span>Tarde</span></label>
+              <label class="opcao"><input type="radio" name="turno" value="Qualquer horário"><span>Qualquer horário</span></label>
+            </div>
+            <p class="campo-erro" id="turno-erro" hidden></p>
+          </fieldset>
+
+          <!-- Observações -->
+          <div class="campo">
+            <label for="obs">Observações <span class="opcional">(opcional)</span></label>
+            <textarea id="obs" name="obs" rows="3" maxlength="300" placeholder="Ex.: é para um casamento no dia 20"></textarea>
+          </div>
+
+          <div class="form-rodape">
+            <button type="submit" class="botao botao--primario botao--largo">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-whats"></use></svg>
+              Enviar pedido pelo WhatsApp
+            </button>
+            <p class="form-nota"><abbr class="obrigatorio" title="obrigatório">*</abbr> Campos obrigatórios.</p>
+            <p class="form-sucesso" id="form-sucesso" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="secao secao--clara secao--contato" id="contato" aria-labelledby="contato-titulo">
+      <div class="container">
+        <div class="secao-cabeca secao-cabeca--centro">
+          <h2 id="contato-titulo">Contato e endereço</h2>
+        </div>
+
+        <div class="contato">
+          <div class="contato-info">
+            <a class="contato-whats" data-wa="geral" target="_blank" rel="noopener noreferrer"
+               href="https://wa.me/5541988129097?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio.">
+              <span class="ico"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-whats"></use></svg></span>
+              <span class="contato-whats-texto">
+                <small>Agende pelo WhatsApp</small>
+                <strong>(41) 98812-9097</strong>
+              </span>
+                            <span class="sr-only"> (abre em nova aba)</span>
+            </a>
+
+            <ul class="contato-lista">
+              <li>
+                <span class="ico"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pino"></use></svg></span>
+                <div>
+                  <h3>Endereço</h3>
+                  <address>R. Veríssimo Marques, 1353, Centro<br><span class="sem-quebra">São José dos Pinhais – PR</span> · 83005-410</address>
+                </div>
+              </li>
+              <li>
+                <span class="ico"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-telefone"></use></svg></span>
+                <div>
+                  <h3>Telefone</h3>
+                  <a href="tel:+5541988129097">(41) 98812-9097</a> · <a href="tel:+554136196967">(41) 3619-6967</a>
+                </div>
+              </li>
+              <li>
+                <span class="ico"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-insta"></use></svg></span>
+                <div>
+                  <h3>Instagram</h3>
+                  <a target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/studio_rubia_carneiro/">@studio_rubia_carneiro<span class="sr-only"> (abre em nova aba)</span></a>
+                </div>
+              </li>
+              <li>
+                <span class="ico"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-relogio"></use></svg></span>
+                <div>
+                  <h3>Horário de funcionamento</h3>
+                  <p>Terça a sábado, das 9h às 19h</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contato-mapa">
+            <iframe title="Mapa: Studio Rubia Carneiro, R. Veríssimo Marques, 1353, Centro, São José dos Pinhais" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=R.+Ver%C3%ADssimo+Marques,+1353,+Centro,+S%C3%A3o+Jos%C3%A9+dos+Pinhais+-+PR&amp;output=embed"></iframe>
+            <a class="botao botao--secundario" target="_blank" rel="noopener noreferrer"
+               href="https://www.google.com/maps/dir/?api=1&amp;destination=R.+Ver%C3%ADssimo+Marques,+1353,+Centro,+S%C3%A3o+Jos%C3%A9+dos+Pinhais+-+PR">
+              <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pino"></use></svg>
+              Como chegar<span class="sr-only"> (abre o Google Maps em nova aba)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>© <span id="ano">2026</span> Studio Rubia Carneiro · São José dos Pinhais – PR</p>
+  </footer>
+
+  <!-- Atalho flutuante: aparece quando há serviços escolhidos no catálogo -->
+  <a class="pedido-flutuante" id="pedido-flutuante" href="#agendar" hidden>
+    <span class="pedido-contador" id="pedido-contador">0</span>
+    <span id="pedido-texto">serviços no seu pedido</span>
+    <span class="pedido-seta" aria-hidden="true">→</span>
+  </a>
+
+  <!-- Foto ampliada -->
+  <dialog class="zoom" id="zoom" aria-labelledby="zoom-legenda">
+    <figure>
+      <img id="zoom-img" src="data:," alt="">
+      <figcaption id="zoom-legenda"></figcaption>
+    </figure>
+    <button type="button" class="zoom-botao zoom-fechar" data-acao="fechar" aria-label="Fechar foto">
+      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
+    </button>
+    <button type="button" class="zoom-botao zoom-ant" data-acao="anterior" aria-label="Foto anterior">
+      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-seta-esq"></use></svg>
+    </button>
+    <button type="button" class="zoom-botao zoom-prox" data-acao="proxima" aria-label="Próxima foto">
+      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-seta-dir"></use></svg>
+    </button>
+  </dialog>
+
+  <!-- Ícones (traço simples, herdam a cor do texto) -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-whats" viewBox="0 0 24 24"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5 5 16.3A8.5 8.5 0 1 1 20.5 11.6Z"/><path d="M9 8.5c.2 2.6 2.4 5 5.2 5.6l1.3-1.2-1.8-1-.8.7c-1-.5-1.8-1.3-2.3-2.3l.7-.8-1-1.8Z"/></symbol>
+    <symbol id="i-telefone" viewBox="0 0 24 24"><path d="M5 3.5h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.6 6.6l1.4-2.3 4.5 1.8V19a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3 5.5a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".8"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-pino" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-estrela" viewBox="0 0 24 24"><path d="m12 3.5 2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.4l-5.1 2.8L8 13.5l-4.3-4 5.8-.7Z"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-seta-esq" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-seta-dir" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  </svg>
+
+  <script src="lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
