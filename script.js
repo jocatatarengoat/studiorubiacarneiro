@@ -72,21 +72,40 @@ function criarIcone(id) {
    A animação e o fim dela são feitos no CSS (some sozinha mesmo sem JS).
    Aqui: pular com clique/tecla, lembrar na visita e tirar do DOM ao terminar. */
 (function splash() {
-  const el = $('#splash');
-  if (!el) return;
-  if (document.documentElement.classList.contains('sem-splash')) { el.remove(); return; }
+  const primeira = $('#splash');
+  if (!primeira) return;
+  const molde = primeira.cloneNode(true); // cópia limpa para repetir a abertura
+  const raiz = document.documentElement;
 
-  try { sessionStorage.setItem('rc-splash-vista', '1'); } catch (e) { /* navegação privada */ }
+  function rodar(el) {
+    const remover = () => { if (el.isConnected) el.remove(); };
+    const pular = () => el.classList.add('saindo');
+    el.addEventListener('animationend', (e) => {
+      if (e.target === el && e.animationName === 'splash-sai') remover();
+    });
+    el.addEventListener('click', pular);
+    window.addEventListener('keydown', pular, { once: true });
+    setTimeout(remover, 3600); // garantia extra
+  }
 
-  const remover = () => { if (el.isConnected) el.remove(); };
-  const pular = () => el.classList.add('saindo');
+  if (raiz.classList.contains('sem-splash')) primeira.remove();
+  else {
+    try { sessionStorage.setItem('rc-splash-vista', '1'); } catch (e) { /* navegação privada */ }
+    rodar(primeira);
+  }
 
-  el.addEventListener('animationend', (e) => {
-    if (e.target === el && e.animationName === 'splash-sai') remover();
+  // Logo do menu: volta ao topo e mostra a abertura de novo
+  $('.topo-marca').addEventListener('click', (e) => {
+    e.preventDefault();
+    $('#splash')?.remove();
+    raiz.classList.remove('sem-splash');
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+    else window.scrollTo(0, 0);
+    history.replaceState(null, '', location.pathname + location.search);
+    const el = molde.cloneNode(true);
+    document.body.prepend(el);
+    rodar(el);
   });
-  el.addEventListener('click', pular);
-  window.addEventListener('keydown', pular, { once: true });
-  setTimeout(remover, 3600); // garantia extra
 })();
 
 /* ---------- LINKS DO WHATSAPP (todos a partir da constante) ---------- */

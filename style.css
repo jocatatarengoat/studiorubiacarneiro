@@ -275,13 +275,20 @@ p { text-wrap: pretty; }
   animation: splash-sai .6s var(--ease) 2.3s forwards;
 }
 .splash > * { grid-area: 1 / 1; }
-.splash-fio { width: 100%; height: 200px; }
-.splash-fio path {
+.splash-aro {
+  width: min(392px, 86vw);
+  aspect-ratio: 1;
+  overflow: visible;
+  transform: rotate(-90deg);
+  animation: splash-girar 2.9s cubic-bezier(.3, 0, .2, 1) forwards;
+}
+.splash-aro circle {
   fill: none;
   stroke: url(#fio-ouro);
-  stroke-width: 3;
-  stroke-dasharray: 1600;
-  stroke-dashoffset: 1600;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
   animation: splash-fio 1.4s ease-out forwards;
 }
 .splash-anel {
@@ -311,6 +318,7 @@ p { text-wrap: pretty; }
   animation: splash-texto .6s 1.2s forwards;
 }
 @keyframes splash-fio { to { stroke-dashoffset: 0; } }
+@keyframes splash-girar { to { transform: rotate(270deg); } }
 @keyframes splash-abrir { to { clip-path: circle(50% at 50% 50%); } }
 @keyframes splash-zoom { to { transform: scale(1); } }
 @keyframes splash-texto { to { opacity: .85; } }
@@ -1126,7 +1134,7 @@ fieldset.campo > legend + * { margin-top: var(--e-2); }
   .splash { animation: splash-sai .01ms linear .8s forwards !important; }
   .splash-anel { clip-path: none; }
   .splash-anel img { transform: none; }
-  .splash-fio path { stroke-dashoffset: 0; }
+  .splash-aro circle { stroke-dashoffset: 0; }
   .js .revelar { opacity: 1; transform: none; }
   .hero-marca picture, .fita { animation: none !important; }
 }
