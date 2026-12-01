@@ -144,27 +144,9 @@ $$('.servico[data-servico]').forEach((li) => {
   const id = li.dataset.servico;
   const nome = $('.servico-nome', li).textContent.trim();
   const categoria = li.closest('[data-categoria]').dataset.categoria;
-  const avaliacao = li.hasAttribute('data-avaliacao');
 
   const acoes = document.createElement('div');
   acoes.className = 'servico-acoes';
-
-  if (avaliacao) {
-    const link = document.createElement('a');
-    link.className = 'link-acao';
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    const noiva = li.classList.contains('servico--noiva');
-    link.href = linkWhatsApp(noiva
-      ? 'Olá! Vim pelo site e gostaria de saber mais sobre os Pacotes para Noiva e agendar um atendimento personalizado.'
-      : `Olá! Vim pelo site e gostaria de agendar uma avaliação para ${nome}.`);
-    link.textContent = noiva ? 'Falar no WhatsApp' : 'Pedir avaliação';
-    const sr = document.createElement('span');
-    sr.className = 'sr-only';
-    sr.textContent = ` de ${nome} pelo WhatsApp (abre em nova aba)`;
-    link.appendChild(sr);
-    acoes.appendChild(link);
-  }
 
   const botao = document.createElement('button');
   botao.type = 'button';
