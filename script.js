@@ -85,7 +85,7 @@ function criarIcone(id) {
     });
     el.addEventListener('click', pular);
     window.addEventListener('keydown', pular, { once: true });
-    setTimeout(remover, 3600); // garantia extra
+    setTimeout(remover, 6000); // garantia extra
   }
 
   if (raiz.classList.contains('sem-splash')) primeira.remove();

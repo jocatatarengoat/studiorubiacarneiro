@@ -273,7 +273,7 @@ p { text-wrap: pretty; }
     radial-gradient(circle at center, #ffffff 0%, var(--creme-100) 55%, var(--pistache-200) 100%);
   overflow: hidden;
   cursor: pointer;
-  animation: splash-sai .6s var(--ease) 2.3s forwards;
+  animation: splash-sai .7s var(--ease) 4.7s forwards;
 }
 .splash > * { grid-area: 1 / 1; }
 .splash-aro {
@@ -290,12 +290,13 @@ p { text-wrap: pretty; }
 .splash-aro path {
   fill: none;
   stroke: url(#fio-ouro);
-  stroke-width: 3;
+  stroke-width: 2.2;
   vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 3px rgb(207 179 113 / .45));
   stroke-linecap: round;
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
-  animation: splash-fio 1.8s cubic-bezier(.45, 0, .2, 1) forwards;
+  animation: splash-fio 2.8s cubic-bezier(.65, 0, .35, 1) 1.3s forwards; /* começa quando a logo já abriu */
 }
 .splash-anel {
   width: min(340px, 64vw);
