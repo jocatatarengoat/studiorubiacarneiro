@@ -118,7 +118,7 @@
   <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
 
   <div class="splash" id="splash" aria-hidden="true">
-    <!-- fio dourado: vem da esquerda, dá a volta na logo e sai pela direita (0,0 = centro da logo) -->
+    <!-- fio dourado: atravessa por trás da logo e depois a contorna (0,0 = centro da logo) -->
     <svg class="splash-aro" viewBox="-1500 -300 3000 600" focusable="false">
       <defs>
         <linearGradient id="fio-ouro" gradientUnits="userSpaceOnUse" x1="-1500" y1="0" x2="1500" y2="0">
@@ -127,7 +127,10 @@
           <stop offset="1" stop-color="#e2cf98"/>
         </linearGradient>
       </defs>
-      <path pathLength="100" d="M-1500 140 C -1250 100, -1050 185, -800 150 S -420 150, -330 150 C -265 150, -220 105, -220 0 A 220 220 0 1 1 220 0 A 220 220 0 1 1 -220 0 C -220 -132, -132 -240, 0 -240 C 420 -240, 900 -236, 1500 -236"></path>
+      <!-- 1) fio ondulado que atravessa a tela por trás da logo -->
+      <path class="fio-linha" pathLength="100" d="M-1500 70 C -1200 20, -950 120, -650 70 S -250 10, 0 30 S 520 110, 820 50 S 1250 10, 1500 40"></path>
+      <!-- 2) aro que fecha em volta da logo depois -->
+      <path class="fio-aro" pathLength="100" d="M0 -220 A 220 220 0 1 1 0 220 A 220 220 0 1 1 0 -220"></path>
     </svg>
     <div class="splash-anel">
       <img src="img/logo-rubia-carneiro-640.jpg" width="640" height="640" alt="">
@@ -147,9 +150,11 @@
       </button>
 
       <nav class="menu" id="menu-principal" aria-label="Navegação principal">
-        <ul>
+        <ul class="menu-esq">
           <li><a href="#servicos">Serviços</a></li>
           <li><a href="#galeria">Galeria</a></li>
+        </ul>
+        <ul class="menu-dir">
           <li><a href="#agendar">Pré-agendamento</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
@@ -540,7 +545,20 @@
   </main>
 
   <footer class="rodape">
-    <p>© <span id="ano">2026</span> Studio Rubia Carneiro · São José dos Pinhais – PR</p>
+    <nav class="rodape-nav" aria-label="Rodapé">
+      <ul class="rodape-links rodape-links--esq">
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+      </ul>
+      <a class="rodape-marca" href="#inicio">
+        <img src="img/logo-ouro-sm.png" width="368" height="207" alt="Studio Rubia Carneiro, voltar ao topo" loading="lazy">
+      </a>
+      <ul class="rodape-links rodape-links--dir">
+        <li><a href="#agendar">Pré-agendamento</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+    <p class="rodape-copy">© <span id="ano">2026</span> Studio Rubia Carneiro · <span class="sem-quebra">São José dos Pinhais – PR</span></p>
   </footer>
 
   <!-- Atalho flutuante: aparece quando há serviços escolhidos no catálogo -->
