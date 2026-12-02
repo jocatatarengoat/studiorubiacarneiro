@@ -455,6 +455,10 @@ form.addEventListener('submit', (e) => {
 
   let larguraSet = 0, passo = 0, pos = 0, alvo = 0, pausado = false;
   const velocidade = menosMovimento ? 0 : 0.035; // px por ms
+  // Abertura: 1 = todos os cards empilhados no centro, 0 = abertos no reel
+  let junta = menosMovimento ? 0 : 1;
+  let abrindo = !menosMovimento;
+  let cardCentral = null, menorD = Infinity;
 
   function medir() {
     const gap = parseFloat(getComputedStyle(trilho).columnGap) || 0;
@@ -469,11 +473,18 @@ form.addEventListener('submit', (e) => {
     const r = reel.getBoundingClientRect();
     const meio = r.left + r.width / 2;
     const meia = r.width / 2;
+    menorD = Infinity;
     cards.forEach((c, i) => {
       const centro = r.left + i * passo + passo / 2 - (larguraSet + x);
       const d = Math.max(-1.3, Math.min(1.3, (centro - meio) / meia));
-      c.style.setProperty('--rot', `${(-d * 24).toFixed(2)}deg`);
-      c.style.setProperty('--esc', (1 + d * d * 0.13).toFixed(3));
+      c.style.setProperty('--rot', `${(-d * 24 * (1 - junta)).toFixed(2)}deg`);
+      c.style.setProperty('--esc', (1 + d * d * 0.13 * (1 - junta)).toFixed(3));
+      c.style.setProperty('--junta', `${((meio - centro) * junta).toFixed(1)}px`);
+      // durante a abertura, o card do meio fica por cima e os de fora aparecem aos poucos
+      c.style.opacity = junta ? Math.max(0, 1 - junta * Math.min(1, Math.abs(d) * 4)).toFixed(3) : '';
+      // em 3D o z-index não vale: o card do meio vem para a frente no eixo Z
+      c.style.setProperty('--z', `${(junta * (1 - Math.min(1, Math.abs(d))) * 60).toFixed(1)}px`);
+      if (Math.abs(d) < menorD) { menorD = Math.abs(d); cardCentral = c; }
     });
   }
 
@@ -483,7 +494,7 @@ form.addEventListener('submit', (e) => {
   function animar(t) {
     const dt = Math.min(50, t - ultimo);
     ultimo = t;
-    if (!pausado && !arrastando) alvo += velocidade * dt;
+    if (!pausado && !arrastando && !abrindo) alvo += velocidade * dt;
     pos += (alvo - pos) * 0.12;
     desenhar();
     if (visivel) requestAnimationFrame(animar);
@@ -538,6 +549,50 @@ form.addEventListener('submit', (e) => {
   medir();
   window.addEventListener('resize', medir);
   window.addEventListener('load', medir);
+
+  /* Abertura (uma vez, quando a galeria aparece): um card no centro embaralha as fotos,
+     cresce e os outros se abrem para os lados; depois o reel segue girando. */
+  if (abrindo) {
+    const capa = document.createElement('div');
+    capa.className = 'reel-abertura';
+    capa.setAttribute('aria-hidden', 'true');
+    const capaImg = document.createElement('img');
+    capaImg.alt = '';
+    capa.appendChild(capaImg);
+    reel.appendChild(capa);
+    reel.classList.add('fechado'); // cards escondidos enquanto a capa embaralha
+    const fotos = originais.map((c) => $('img', c).src);
+    fotos.forEach((src) => { const pre = new Image(); pre.src = src; });
+    capaImg.src = fotos[0];
+
+    const abrir = () => {
+      reel.classList.add('abrindo');
+      let n = 0;
+      const troca = setInterval(() => { capaImg.src = fotos[++n % fotos.length]; }, 110);
+      setTimeout(() => {
+        clearInterval(troca);
+        desenhar();
+        if (cardCentral) capaImg.src = $('img', cardCentral).src; // termina na foto que fica no centro
+      }, 1300);
+      setTimeout(() => {
+        capa.classList.add('some');
+        reel.classList.remove('fechado');
+        const t0 = performance.now(), dur = 1300;
+        const passo2 = (t) => {
+          const k = Math.min(1, (t - t0) / dur);
+          junta = (1 - k) ** 3; // ease-out
+          if (!visivel) desenhar();
+          if (k < 1) requestAnimationFrame(passo2);
+          else { junta = 0; abrindo = false; reel.classList.remove('abrindo'); desenhar(); capa.remove(); }
+        };
+        requestAnimationFrame(passo2);
+      }, 1700);
+    };
+    const vigia = new IntersectionObserver(([en]) => {
+      if (en.intersectionRatio >= 0.5) { vigia.disconnect(); abrir(); }
+    }, { threshold: [0.5] });
+    vigia.observe(reel);
+  }
 
   // Foto ampliada
   const zoom = $('#zoom');

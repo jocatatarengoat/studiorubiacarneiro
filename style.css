@@ -683,7 +683,7 @@ p { text-wrap: pretty; }
   background: var(--verde-950);
   cursor: inherit;
   pointer-events: auto;
-  transform: rotateY(var(--rot)) scale(var(--esc));
+  transform: translateX(var(--junta, 0px)) translateZ(var(--z, 0px)) rotateY(var(--rot)) scale(var(--esc));
   box-shadow: 0 25px 45px -22px rgb(20 18 14 / .85);
   transition: border-color .4s, box-shadow .4s;
 }
@@ -696,6 +696,26 @@ p { text-wrap: pretty; }
 .reel-card:hover { border-color: var(--ouro-300); box-shadow: 0 30px 55px -20px rgb(20 18 14 / .9), 0 0 0 1px var(--ouro-300); }
 .reel-card:hover img { transform: scale(1.07); filter: saturate(1.1); }
 .reel-card:focus-visible { outline: 3px solid var(--ouro-300); outline-offset: 4px; }
+
+/* Abertura do reel: card central que embaralha as fotos e cresce */
+.reel-abertura {
+  position: absolute; left: 50%; top: 50%;
+  z-index: 200;
+  width: var(--card);
+  aspect-ratio: 9 / 14;
+  overflow: hidden;
+  border: 1px solid rgb(226 207 152 / .5);
+  border-radius: 20px;
+  background: var(--verde-950);
+  box-shadow: 0 25px 45px -22px rgb(20 18 14 / .85);
+  transform: translate(-50%, -50%) scale(.45);
+  pointer-events: none;
+}
+.reel-abertura img { width: 100%; height: 100%; object-fit: cover; }
+.reel.abrindo .reel-abertura { transform: translate(-50%, -50%) scale(1); transition: transform 1.5s cubic-bezier(.2, .8, .2, 1); }
+.reel-abertura.some { opacity: 0; transition: opacity .35s ease .15s; }
+.reel.abrindo .reel-card:hover img { transform: none; }
+.reel.fechado .reel-card { visibility: hidden; }
 
 .reel-rodape {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
