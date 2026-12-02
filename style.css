@@ -273,11 +273,11 @@ p { text-wrap: pretty; }
     radial-gradient(circle at center, #ffffff 0%, var(--creme-100) 55%, var(--pistache-200) 100%);
   overflow: hidden;
   cursor: pointer;
-  animation: splash-sai .7s var(--ease) 4.7s forwards;
+  animation: splash-sai .7s var(--ease) 3.8s forwards;
 }
 .splash > * { grid-area: 1 / 1; }
 .splash-aro {
-  /* 340 unidades do viewBox = largura da logo, então o laço acompanha a logo em qualquer tela */
+  /* 340 unidades do viewBox = largura da logo, então o fio acompanha a logo em qualquer tela */
   --logo: min(340px, 64vw);
   position: absolute; left: 50%; top: 50%;
   width: calc(var(--logo) * 3000 / 340);
@@ -298,7 +298,6 @@ p { text-wrap: pretty; }
   stroke-dashoffset: 100;
   animation: splash-fio 2s cubic-bezier(.65, 0, .35, 1) 1.3s forwards; /* começa quando a logo já abriu */
 }
-.splash-aro .fio-aro { animation-duration: 1.5s; animation-delay: 2.7s; }
 .splash-anel {
   position: relative; z-index: 1; /* logo na frente do fio */
   width: min(340px, 64vw);
@@ -866,7 +865,7 @@ fieldset.campo > legend + * { margin-top: var(--e-2); }
 .painel-opcoes { display: flex; flex-wrap: wrap; gap: var(--e-2); }
 .painel-opcoes[hidden] { display: none; }
 
-/* Chips (serviços, dias e turnos) — inputs reais, apenas estilizados */
+/* Chips (serviços, dias e turnos): inputs reais, apenas estilizados */
 .opcoes { display: flex; flex-wrap: wrap; gap: var(--e-2); }
 .opcao { position: relative; display: inline-flex; }
 .opcao input {
