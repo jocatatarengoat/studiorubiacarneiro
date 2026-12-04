@@ -454,10 +454,10 @@ form.addEventListener('submit', (e) => {
   const cards = [...trilho.children];
 
   let larguraSet = 0, passo = 0, pos = 0, alvo = 0, pausado = false;
-  const velocidade = menosMovimento ? 0 : 0.035; // px por ms
+  const velocidade = 0.035; // px por ms (gira mesmo com animações reduzidas: pedido do cliente)
   // Abertura: 1 = todos os cards empilhados no centro, 0 = abertos no reel
-  let junta = menosMovimento ? 0 : 1;
-  let abrindo = !menosMovimento;
+  let junta = 1;
+  let abrindo = true;
   let cardCentral = null, menorD = Infinity;
 
   function medir() {
@@ -552,7 +552,7 @@ form.addEventListener('submit', (e) => {
 
   /* Abertura (uma vez, quando a galeria aparece): um card no centro embaralha as fotos,
      cresce e os outros se abrem para os lados; depois o reel segue girando. */
-  if (!menosMovimento) {
+  {
     const fotos = originais.map((c) => $('img', c).src);
     fotos.forEach((src) => { const pre = new Image(); pre.src = src; });
     let capa = null, rodando = false;

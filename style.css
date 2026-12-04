@@ -1200,11 +1200,8 @@ fieldset.campo > legend + * { margin-top: var(--e-2); }
 /* Menos movimento */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .splash { animation: splash-sai .01ms linear .8s forwards !important; }
-  .splash-anel { clip-path: none; }
-  .splash-anel img { transform: none; }
-  .splash-aro path { stroke-dashoffset: 0; }
+  /* a intro e a abertura da galeria rodam mesmo assim (decisão do cliente); o resto do site fica parado */
+  *:not(.splash, .splash *, .reel-abertura), *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .js .revelar { opacity: 1; transform: none; }
   .hero-marca picture, .fita { animation: none !important; }
 }
