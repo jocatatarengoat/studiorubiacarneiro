@@ -21,8 +21,18 @@ const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').mat
    Desligada para quem pede menos movimento ou se o lenis.min.js não carregar. */
 const lenis = (!menosMovimento && window.Lenis) ? new Lenis({ autoRaf: true, lerp: 0.1 }) : null;
 
+/* ---------- MENU ENCOLHE AO ROLAR ---------- */
+{
+  const topo = $('#topo');
+  const ajustar = () => topo.classList.toggle('encolhido', scrollY > 40);
+  addEventListener('scroll', ajustar, { passive: true });
+  ajustar();
+}
+
 function rolarAte(el, centro = false) {
-  const offset = centro ? -(innerHeight - el.offsetHeight) / 2 : -($('#topo').offsetHeight + 12);
+  // altura do menu já encolhido: ao rolar ele diminui
+  const topo = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topo-altura'));
+  const offset = centro ? -(innerHeight - el.offsetHeight) / 2 : -(topo + 12);
   // resize(): abrir um dropdown muda a altura da página e o Lenis pode estar com o limite antigo
   if (lenis) { lenis.resize(); lenis.scrollTo(el, { offset }); }
   else el.scrollIntoView({ behavior: menosMovimento ? 'auto' : 'smooth', block: centro ? 'center' : 'start' });
