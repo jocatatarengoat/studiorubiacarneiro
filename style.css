@@ -342,7 +342,7 @@ p { text-wrap: pretty; }
   display: flex; align-items: center; justify-content: space-between; gap: var(--e-5);
   min-height: var(--topo-altura);
 }
-.topo-marca { display: block; flex: none; border-radius: 50%; }
+.topo-marca { display: block; flex: none; border-radius: 6px; }
 .topo-marca img { width: auto; height: 92px; }
 
 .menu { display: flex; align-items: center; gap: var(--e-6); }
