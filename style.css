@@ -273,7 +273,7 @@ p { text-wrap: pretty; }
     radial-gradient(circle at center, #ffffff 0%, var(--creme-100) 55%, var(--pistache-200) 100%);
   overflow: hidden;
   cursor: pointer;
-  animation: splash-sai .7s var(--ease) 3.8s forwards;
+  animation: splash-sai .7s var(--ease) 4.4s forwards;
 }
 .splash > * { grid-area: 1 / 1; }
 .splash-aro {
@@ -296,7 +296,7 @@ p { text-wrap: pretty; }
   stroke-linecap: round;
   stroke-dasharray: 100;
   stroke-dashoffset: 100;
-  animation: splash-fio 2s cubic-bezier(.65, 0, .35, 1) 1.3s forwards; /* começa quando a logo já abriu */
+  animation: splash-fio 2.6s cubic-bezier(.65, 0, .35, 1) 1.2s forwards; /* começa quando a logo já abriu */
 }
 .splash-anel {
   position: relative; z-index: 1; /* logo na frente do fio */

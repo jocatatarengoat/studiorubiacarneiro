@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&family=Playfair+Display:wght@600&family=Raleway:wght@500;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css">
   <link rel="preload" as="image" href="img/logo-circulo.webp" type="image/webp" fetchpriority="high">
 
   <!-- Pula a splash se ela já foi vista nesta visita (roda antes de pintar a tela) -->
@@ -118,7 +118,7 @@
   <a class="pular-link" href="#conteudo">Pular para o conteúdo</a>
 
   <div class="splash" id="splash" aria-hidden="true">
-    <!-- fio dourado que atravessa a tela por trás da logo (0,0 = centro da logo) -->
+    <!-- fio dourado: vem pelo meio, dá uma volta em torno da logo e segue pelo meio (0,0 = centro da logo) -->
     <svg class="splash-aro" viewBox="-1500 -300 3000 600" focusable="false">
       <defs>
         <linearGradient id="fio-ouro" gradientUnits="userSpaceOnUse" x1="-1500" y1="0" x2="1500" y2="0">
@@ -127,7 +127,7 @@
           <stop offset="1" stop-color="#e2cf98"/>
         </linearGradient>
       </defs>
-      <path class="fio-linha" pathLength="100" d="M-1500 70 C -1200 20, -950 120, -650 70 S -250 10, 0 30 S 520 110, 820 50 S 1250 10, 1500 40"></path>
+      <path class="fio-linha" pathLength="100" d="M-1500 0 L -520 0 C -310 0, -210 220, 0 220 A 220 220 0 1 0 0 -220 A 220 220 0 1 0 0 220 C 210 220, 310 0, 520 0 L 1500 0"></path>
     </svg>
     <div class="splash-anel">
       <img src="img/logo-rubia-carneiro-640.jpg" width="640" height="640" alt="">
@@ -599,6 +599,6 @@
   </svg>
 
   <script src="lenis.min.js"></script>
-  <script src="script.js?v=6"></script>
+  <script src="script.js"></script>
 </body>
 </html>
