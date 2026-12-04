@@ -1213,3 +1213,30 @@ fieldset.campo > legend + * { margin-top: var(--e-2); }
   *:not(.splash, .splash *, .reel-abertura), *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .js .revelar { opacity: 1; transform: none; }
 }
+
+/* ---------- Celular: ajustes de harmonia ---------- */
+@media (max-width: 760px) {
+  /* início: tudo centralizado, em linha com a logo */
+  .hero { padding-bottom: var(--e-7, 2.5rem); }
+  .hero-foto { height: 72vw; }
+  .hero-grade { margin-top: var(--e-5); }
+  .hero-texto { margin-inline: auto; text-align: center; }
+  .hero-marca { display: flex; }
+  .hero .hero-selo { width: 76px; margin-bottom: var(--e-4); }
+  .hero-sobre { letter-spacing: .3em; }
+  .hero-slogan { max-width: 17em; margin-inline: auto; }
+
+  /* faixa de informações: centralizada e mais enxuta */
+  .faixa-itens { justify-self: center; align-items: flex-start; gap: var(--e-3); padding: var(--e-5) var(--margem); }
+  .faixa-fale { padding: var(--e-4) var(--margem); }
+
+  /* serviços: a foto vem antes do texto da própria área */
+  .catalogo { gap: var(--e-7, 2.5rem); }
+  .categoria { gap: var(--e-4); }
+  .catalogo .categoria .categoria-foto { order: -1; }
+  .categoria-foto img { aspect-ratio: 16 / 10; }
+  .categoria-intro { font-size: var(--t-md); }
+
+  /* telefone não quebra no meio do número */
+  .contato-lista a[href^="tel"] { white-space: nowrap; overflow-wrap: normal; }
+}
