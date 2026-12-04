@@ -456,7 +456,7 @@ p { text-wrap: pretty; }
 }
 /* Logo centralizada em cima do nome (o bloco de texto fica da largura do nome) */
 .hero-texto { width: fit-content; }
-.hero .hero-selo { position: static; display: block; margin: 0 auto var(--e-5); }
+.hero .hero-selo { position: relative; left: -2.5rem; display: block; margin: 0 auto var(--e-5); } /* um pouco à esquerda do centro, a pedido */
 /* Computador estreito: nome menor pra não passar por cima do cabelo da foto */
 @media (min-width: 1025px) and (max-width: 1279px) {
   .hero .hero-nome { font-size: 2.5rem; }
