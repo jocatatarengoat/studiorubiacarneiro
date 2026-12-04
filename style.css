@@ -51,7 +51,7 @@
   --fonte-titulo: "EB Garamond", Garamond, "Times New Roman", Georgia, serif;
   --fonte-texto: "Jost", "Segoe UI", system-ui, -apple-system, sans-serif;
   /* só no topo (landing) */
-  --fonte-hero-titulo: "Raleway", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --fonte-hero-titulo: "Cinzel", Georgia, serif;
   --fonte-hero-texto: "Raleway", "Segoe UI", system-ui, -apple-system, sans-serif;
   --t-xs: .875rem;
   --t-sm: 1rem;
@@ -431,6 +431,10 @@ p { text-wrap: pretty; }
   left: max(var(--margem), calc((100% - var(--largura)) / 2));
   width: clamp(64px, 40px + 5vw, 110px);
 }
+/* Computador: logo centralizada em cima do texto */
+@media (min-width: 1025px) {
+  .hero-selo { left: calc(max(var(--margem), (100% - var(--largura)) / 2) + (min(34rem, 42vw - 10rem) - clamp(64px, 40px + 5vw, 110px)) / 2); }
+}
 .hero-selo img { width: 100%; height: auto; border-radius: 50%; box-shadow: 0 0 0 2px var(--ouro-400); }
 .hero-texto { max-width: min(34rem, calc(42vw - 10rem)); } /* não entra embaixo da foto */
 .hero-sobre, .hero-slogan, .hero .botao { font-family: var(--fonte-hero-texto); }
@@ -444,8 +448,8 @@ p { text-wrap: pretty; }
 .hero-nome {
   margin-top: var(--e-4);
   font-family: var(--fonte-hero-titulo);
-  font-weight: 700;
-  font-size: clamp(2.6rem, 1.6rem + 3.6vw, 4.5rem);
+  font-weight: 600;
+  font-size: clamp(2.3rem, 1.4rem + 3.2vw, 4rem);
   line-height: 1.12;
   color: #333;
 }
