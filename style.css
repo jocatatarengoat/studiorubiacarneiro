@@ -416,7 +416,6 @@ p { text-wrap: pretty; }
   display: grid;
   align-items: center;
   padding-block: clamp(3rem, 2rem + 4vw, 6rem);
-  padding-top: max(clamp(3rem, 2rem + 4vw, 6rem), clamp(1rem, .5rem + 1.5vw, 2rem) + clamp(64px, 40px + 5vw, 110px) + 1.5rem); /* abaixo da logo do canto */
 }
 .hero-foto {
   position: absolute; top: 0; right: 0;
@@ -455,9 +454,12 @@ p { text-wrap: pretty; }
   left: max(var(--margem), calc((100% - var(--largura)) / 2));
   width: clamp(64px, 40px + 5vw, 110px);
 }
-/* Computador: logo centralizada em cima do texto */
-@media (min-width: 1025px) {
-  .hero-selo { left: calc(max(var(--margem), (100% - var(--largura)) / 2) + (min(34rem, 42vw - 10rem) - clamp(64px, 40px + 5vw, 110px)) / 2); }
+/* Logo centralizada em cima do nome (o bloco de texto fica da largura do nome) */
+.hero-texto { width: fit-content; }
+.hero .hero-selo { position: static; display: block; margin: 0 auto var(--e-5); }
+/* Computador estreito: nome menor pra não passar por cima do cabelo da foto */
+@media (min-width: 1025px) and (max-width: 1279px) {
+  .hero .hero-nome { font-size: 2.5rem; }
 }
 .hero-selo img { width: 100%; height: auto; border-radius: 50%; box-shadow: 0 0 0 2px var(--ouro-400); }
 .hero-texto { max-width: min(34rem, calc(42vw - 10rem)); } /* não entra embaixo da foto */
