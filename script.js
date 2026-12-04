@@ -24,7 +24,16 @@ const lenis = (!menosMovimento && window.Lenis) ? new Lenis({ autoRaf: true, ler
 /* ---------- MENU ENCOLHE AO ROLAR ---------- */
 {
   const topo = $('#topo');
-  const ajustar = () => topo.classList.toggle('encolhido', scrollY > 120);
+  let ultimoY = scrollY;
+  const ajustar = () => {
+    const y = scrollY;
+    topo.classList.toggle('encolhido', y > 120);
+    // some ao descer, volta ao subir (fica visível com o menu do celular aberto ou com foco de teclado dentro dele)
+    const ocupado = $('#menu-principal').classList.contains('aberto') || topo.querySelector(':focus-visible');
+    if (y <= 120 || y < ultimoY - 4 || ocupado) topo.classList.remove('escondido');
+    else if (y > ultimoY + 4) topo.classList.add('escondido');
+    if (Math.abs(y - ultimoY) > 4) ultimoY = y;
+  };
   addEventListener('scroll', ajustar, { passive: true });
   ajustar();
 }
