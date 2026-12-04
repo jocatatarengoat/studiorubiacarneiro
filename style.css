@@ -424,6 +424,30 @@ p { text-wrap: pretty; }
   object-fit: cover; object-position: right top;
 }
 .hero-grade { position: relative; z-index: 1; }
+/* Faixa de informações abaixo do início (como na referência) */
+.faixa-info { display: grid; grid-template-columns: 1fr auto; background: #fff; color: #333; }
+.faixa-itens {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: var(--e-4) clamp(2rem, 5vw, 5rem);
+  padding: var(--e-6) var(--margem);
+  margin: 0; list-style: none;
+}
+.faixa-itens li { display: flex; align-items: center; gap: var(--e-3); font-family: var(--fonte-hero-texto); font-weight: 600; font-size: var(--t-sm); }
+.faixa-itens .icone { width: 22px; height: 22px; color: var(--ouro-400); flex: none; }
+.faixa-itens a { color: inherit; text-decoration: none; }
+.faixa-itens a:hover { color: var(--ouro-500, #8a7339); }
+.faixa-fale {
+  display: grid; place-items: center;
+  padding: var(--e-6) clamp(2rem, 5vw, 5rem);
+  background: #877c55; color: #fff; /* oliva da logo, um tom mais escuro pra leitura do texto branco */
+  font-family: var(--fonte-hero-texto); font-weight: 600; font-size: var(--t-md);
+  text-decoration: none; transition: background-color .25s;
+}
+.faixa-fale:hover { background: #6e6a5d; }
+@media (max-width: 760px) {
+  .faixa-info { grid-template-columns: 1fr; }
+  .faixa-itens { flex-direction: column; align-items: flex-start; }
+}
 /* logo redonda no canto do topo */
 .hero-selo {
   position: absolute; z-index: 2;
