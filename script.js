@@ -24,15 +24,15 @@ const lenis = (!menosMovimento && window.Lenis) ? new Lenis({ autoRaf: true, ler
 /* ---------- MENU ENCOLHE AO ROLAR ---------- */
 {
   const topo = $('#topo');
-  // vai encolhendo aos poucos nos primeiros 160px de rolagem, sem salto
-  const ajustar = () => topo.style.setProperty('--encolhe', Math.min(scrollY / 160, 1).toFixed(3));
+  const ajustar = () => topo.classList.toggle('encolhido', scrollY > 120);
   addEventListener('scroll', ajustar, { passive: true });
   ajustar();
 }
 
 function rolarAte(el, centro = false) {
-  // altura atual do menu: se ele encolher durante a rolagem, a página sobe junto e compensa
-  const offset = centro ? -(innerHeight - el.offsetHeight) / 2 : -($('#topo').offsetHeight + 12);
+  // altura do menu já encolhido (no computador ele é fixo e diminui ao rolar)
+  const topo = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topo-altura'));
+  const offset = centro ? -(innerHeight - el.offsetHeight) / 2 : -(topo + 12);
   // resize(): abrir um dropdown muda a altura da página e o Lenis pode estar com o limite antigo
   if (lenis) { lenis.resize(); lenis.scrollTo(el, { offset }); }
   else el.scrollIntoView({ behavior: menosMovimento ? 'auto' : 'smooth', block: centro ? 'center' : 'start' });

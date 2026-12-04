@@ -345,10 +345,15 @@ p { text-wrap: pretty; }
   display: flex; align-items: center; justify-content: space-between; gap: var(--e-5);
   min-height: var(--topo-altura);
 }
-/* Computador: menu maior no topo; encolhe junto com a rolagem (--encolhe de 0 a 1, no script.js) */
+/* Computador: menu maior no topo; passado um ponto da rolagem, encolhe numa animação só (.encolhido no script.js).
+   Fixo, com espaço reservado no body, para o conteúdo não dar salto quando ele muda de tamanho. */
 @media (min-width: 761px) {
-  .topo-barra { min-height: calc(108px - (108px - var(--topo-altura)) * var(--encolhe, 0)); }
-  .topo .topo-marca img { height: calc(88px - 30px * var(--encolhe, 0)); }
+  body { padding-top: 108px; }
+  .topo { position: fixed; left: 0; right: 0; }
+  .topo-barra { min-height: 108px; transition: min-height .6s var(--ease); }
+  .topo .topo-marca img { height: 88px; transition: height .6s var(--ease); }
+  .topo.encolhido .topo-barra { min-height: var(--topo-altura); }
+  .topo.encolhido .topo-marca img { height: 58px; }
 }
 .topo-marca { display: block; flex: none; border-radius: 6px; }
 .topo-marca img { width: auto; height: 58px; }
