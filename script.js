@@ -552,20 +552,27 @@ form.addEventListener('submit', (e) => {
 
   /* Abertura (uma vez, quando a galeria aparece): um card no centro embaralha as fotos,
      cresce e os outros se abrem para os lados; depois o reel segue girando. */
-  if (abrindo) {
-    const capa = document.createElement('div');
-    capa.className = 'reel-abertura';
-    capa.setAttribute('aria-hidden', 'true');
-    const capaImg = document.createElement('img');
-    capaImg.alt = '';
-    capa.appendChild(capaImg);
-    reel.appendChild(capa);
-    reel.classList.add('fechado'); // cards escondidos enquanto a capa embaralha
+  if (!menosMovimento) {
     const fotos = originais.map((c) => $('img', c).src);
     fotos.forEach((src) => { const pre = new Image(); pre.src = src; });
-    capaImg.src = fotos[0];
+    let capa = null, rodando = false;
+
+    // Deixa tudo pronto (cards empilhados e escondidos, capa pequena) para a próxima vez que a galeria aparecer
+    const preparar = () => {
+      capa?.remove();
+      capa = document.createElement('div');
+      capa.className = 'reel-abertura';
+      capa.setAttribute('aria-hidden', 'true');
+      capa.appendChild(Object.assign(document.createElement('img'), { alt: '', src: fotos[0] }));
+      reel.appendChild(capa);
+      reel.classList.add('fechado');
+      junta = 1; abrindo = true;
+      desenhar();
+    };
 
     const abrir = () => {
+      rodando = true;
+      const capaImg = $('img', capa);
       reel.classList.add('abrindo');
       let n = 0;
       const troca = setInterval(() => { capaImg.src = fotos[++n % fotos.length]; }, 110);
@@ -583,15 +590,23 @@ form.addEventListener('submit', (e) => {
           junta = (1 - k) ** 3; // ease-out
           if (!visivel) desenhar();
           if (k < 1) requestAnimationFrame(passo2);
-          else { junta = 0; abrindo = false; reel.classList.remove('abrindo'); desenhar(); capa.remove(); }
+          else {
+            junta = 0; abrindo = false; rodando = false;
+            reel.classList.remove('abrindo'); desenhar();
+            capa.remove(); capa = null;
+          }
         };
         requestAnimationFrame(passo2);
       }, 1700);
     };
-    const vigia = new IntersectionObserver(([en]) => {
-      if (en.intersectionRatio >= 0.5) { vigia.disconnect(); abrir(); }
-    }, { threshold: [0.5] });
-    vigia.observe(reel);
+
+    preparar();
+    // Roda toda vez que a galeria entra na tela; ao sair por completo, se arma de novo
+    new IntersectionObserver(([en]) => {
+      if (rodando) return;
+      if (en.intersectionRatio >= 0.5 && capa) abrir();
+      else if (!en.isIntersecting && !capa) preparar();
+    }, { threshold: [0, 0.5] }).observe(reel);
   }
 
   // Foto ampliada
