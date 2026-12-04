@@ -345,12 +345,10 @@ p { text-wrap: pretty; }
   display: flex; align-items: center; justify-content: space-between; gap: var(--e-5);
   min-height: var(--topo-altura);
 }
-/* Computador: menu maior no topo da página; ao rolar, encolhe (classe .encolhido no script.js) */
+/* Computador: menu maior no topo; encolhe junto com a rolagem (--encolhe de 0 a 1, no script.js) */
 @media (min-width: 761px) {
-  .topo-barra { min-height: 108px; transition: min-height .35s var(--ease); }
-  .topo .topo-marca img { height: 88px; transition: height .35s var(--ease); }
-  .topo.encolhido .topo-barra { min-height: var(--topo-altura); }
-  .topo.encolhido .topo-marca img { height: 58px; }
+  .topo-barra { min-height: calc(108px - (108px - var(--topo-altura)) * var(--encolhe, 0)); }
+  .topo .topo-marca img { height: calc(88px - 30px * var(--encolhe, 0)); }
 }
 .topo-marca { display: block; flex: none; border-radius: 6px; }
 .topo-marca img { width: auto; height: 58px; }
