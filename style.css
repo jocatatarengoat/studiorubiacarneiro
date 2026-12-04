@@ -51,7 +51,7 @@
   --fonte-titulo: "EB Garamond", Garamond, "Times New Roman", Georgia, serif;
   --fonte-texto: "Jost", "Segoe UI", system-ui, -apple-system, sans-serif;
   /* só no topo (landing) */
-  --fonte-hero-titulo: "Playfair Display", Georgia, "Times New Roman", serif;
+  --fonte-hero-titulo: "Raleway", "Segoe UI", system-ui, -apple-system, sans-serif;
   --fonte-hero-texto: "Raleway", "Segoe UI", system-ui, -apple-system, sans-serif;
   --t-xs: .875rem;
   --t-sm: 1rem;
@@ -414,6 +414,14 @@ p { text-wrap: pretty; }
   mask-image: linear-gradient(90deg, transparent 0%, #000 30%);
 }
 .hero-grade { position: relative; z-index: 1; }
+/* logo redonda no canto do topo */
+.hero-selo {
+  position: absolute; z-index: 2;
+  top: clamp(1rem, .5rem + 1.5vw, 2rem);
+  left: max(var(--margem), calc((100% - var(--largura)) / 2));
+  width: clamp(64px, 40px + 5vw, 110px);
+}
+.hero-selo img { width: 100%; height: auto; border-radius: 50%; box-shadow: 0 0 0 2px var(--ouro-400); }
 .hero-texto { max-width: 34rem; }
 .hero-sobre, .hero-slogan, .hero .botao { font-family: var(--fonte-hero-texto); }
 .hero-sobre {
@@ -421,15 +429,15 @@ p { text-wrap: pretty; }
   font-weight: 600;
   letter-spacing: .42em;
   text-transform: uppercase;
-  color: var(--pistache-600);
+  color: #555;
 }
 .hero-nome {
   margin-top: var(--e-4);
   font-family: var(--fonte-hero-titulo);
   font-weight: 700;
-  font-size: clamp(2.8rem, 1.6rem + 4vw, 5rem);
-  line-height: 1.04;
-  color: var(--texto);
+  font-size: clamp(2.6rem, 1.6rem + 3.6vw, 4.5rem);
+  line-height: 1.12;
+  color: #333;
 }
 .hero-slogan {
   margin-top: var(--e-4);
